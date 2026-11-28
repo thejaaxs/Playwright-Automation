@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.only('Event Hub Automation', async ({ page }) => {
+test('Event Hub Automation', async ({ page }) => {
     const userName = page.getByPlaceholder('you@email.com');
     const password = page.locator('input#password');
 
@@ -53,4 +53,28 @@ test.only('Event Hub Automation', async ({ page }) => {
     const afterBookingSeatCount = await seatCount(eventAfterUpdation);
     console.log(`Seat After Booking : ${afterBookingSeatCount}`);
     expect(initialSeats - afterBookingSeatCount).toBe(1);
+});
+
+// Assignment 2 and Assignment 3
+test.only('Refund Eligibility Check 1', async ({ page }) => {
+    await page.goto('https://eventhub.rahulshettyacademy.com/login');
+    await page.getByLabel('Email').fill('thejas@gmail.com');
+    await page.getByLabel('Password').fill('Thejas@2004');
+    await page.getByRole('button', { name: 'Sign In' }).click();
+    await expect(page.locator('div h1')).toHaveText('Discover & BookAmazing Events')
+    await page.waitForLoadState('domcontentloaded');
+    const eventCard = page.locator('#event-card').filter({ hasText: 'World Tech Summit' });
+    await eventCard.locator('a#book-now-btn').click();
+    await page.getByLabel('Full Name').fill('Thejas');
+    await page.getByLabel('Email').fill("thejas@gmail.com");
+    await page.getByLabel('Phone Number').fill('+91 78965 48966');
+    await page.getByRole('button', { name: 'Confirm Booking' }).click();
+    await expect(page.locator('.text-center h3:has-text("Booking Confirmed! 🎉")')).toBeVisible();
+    await page.getByRole('button', { name: 'View My Bookings' }).click();
+    await expect(page.locator('h1:has-text("My Bookings")')).toBeVisible();
+    await page.locator('#booking-card').filter({ hasText: 'World Tech Summit' }).getByRole('button', { name: 'View Details' }).click();
+    await expect(page.locator('.bg-white .text-base:has-text("Refund")')).toBeVisible();
+    await page.getByRole('button', { name: 'Check eligibility for refund?' }).click();
+    await expect(page.getByText('Eligible for refund.')).toBeVisible()
+
 });
