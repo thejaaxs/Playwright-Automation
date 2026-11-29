@@ -1,6 +1,6 @@
-// 2 - ways to handle the reading of the excel file 
-
+// 2 - ways to handle the reading of the excel file
 const ExcelJs = require('exceljs');
+
 
 const workBook = new ExcelJs.Workbook();
 workBook.xlsx.readFile(String.raw`C:\Users\Hp\Downloads\excelDownloadTest.xlsx`).then(function () {
