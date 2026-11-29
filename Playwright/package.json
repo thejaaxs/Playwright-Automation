@@ -12,6 +12,7 @@
     "@types/node": "^26.6.10"
   },
   "dependencies": {
+    "@cucumber/cucumber": "^13.3.0",
     "exceljs": "^4.4.0"
   }
 }

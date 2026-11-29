@@ -33,3 +33,7 @@ await is needed for the actual action
 Unless it is select or options to choose, you can use the getByLabel 
 npx playwright test --ui
 For global timeout , change in the playwright.config.js file 
+
+Cucumber - Scenario, Given, When, Then ! ( Gherkin )
+feature, steps.ts(plugin with actual code)
+npm install @cucumber/cucumber
