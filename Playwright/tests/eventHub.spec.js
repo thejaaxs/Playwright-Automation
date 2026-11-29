@@ -56,7 +56,7 @@ test('Event Hub Automation', async ({ page }) => {
 });
 
 // Assignment 2 and Assignment 3
-test.only('Refund Eligibility Check 1', async ({ page }) => {
+test('Refund Eligibility Check 1', async ({ page }) => {
     await page.goto('https://eventhub.rahulshettyacademy.com/login');
     await page.getByLabel('Email').fill('thejas@gmail.com');
     await page.getByLabel('Password').fill('Thejas@2004');
@@ -75,6 +75,29 @@ test.only('Refund Eligibility Check 1', async ({ page }) => {
     await page.locator('#booking-card').filter({ hasText: 'World Tech Summit' }).getByRole('button', { name: 'View Details' }).click();
     await expect(page.locator('.bg-white .text-base:has-text("Refund")')).toBeVisible();
     await page.getByRole('button', { name: 'Check eligibility for refund?' }).click();
-    await expect(page.getByText('Eligible for refund.')).toBeVisible()
-
+    await expect(page.getByText('Eligible for refund.')).toBeVisible();
 });
+
+test.only('Refund Eligibility Check 2', async ({ page }) => {
+    await page.goto('https://eventhub.rahulshettyacademy.com/login');
+    await page.getByLabel('Email').fill('thejas@gmail.com');
+    await page.getByLabel('Password').fill('Thejas@2004');
+    await page.getByRole('button', { name: 'Sign In' }).click();
+    await expect(page.locator('.relative .leading-relaxed')).toHaveText(['From tech conferences to live concerts, sports events to cultural festivals — find experiences that inspire you.']);
+    await page.locator('#event-card').first().waitFor();
+    await page.locator('#event-card').filter({ hasText: 'Hollywood Monsoon Night — Los Angeles' }).getByTestId('book-now-btn').click();
+    const button = page.getByRole('button', { name: '+' });
+    button.last().click();
+    button.last().click();
+    await page.getByLabel('Full Name').fill('Thejas Shetty');
+    await page.getByLabel('Email').fill('thejas@gmail.com');
+    await page.getByLabel('Phone Number').fill('+91 79856 45870');
+    await page.getByRole('button', { name: 'Confirm Booking' }).click();
+    await expect(page.locator('.text-center .text-xl')).toHaveText('Booking Confirmed! 🎉');
+    await page.getByRole('button', { name: 'View My Bookings' }).click();
+    await expect(page.locator('.text-3xl')).toHaveText('My Bookings');
+    await page.locator('#booking-card').getByRole('button', { name: 'View Details' }).click();
+    await expect(page.getByRole('heading', { name: 'Refund' })).toBeVisible();
+    await page.getByRole('button', { name: 'Check eligibility for refund?' }).click();
+    await expect(page.locator('#refund-result')).toHaveText('Not eligible for refund. Group bookings (3 tickets) are non-refundable.');
+})
