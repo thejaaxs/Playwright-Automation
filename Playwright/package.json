@@ -10,5 +10,8 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.10"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
   }
 }

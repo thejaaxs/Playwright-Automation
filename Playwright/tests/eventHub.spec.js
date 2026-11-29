@@ -78,7 +78,7 @@ test('Refund Eligibility Check 1', async ({ page }) => {
     await expect(page.getByText('Eligible for refund.')).toBeVisible();
 });
 
-test.only('Refund Eligibility Check 2', async ({ page }) => {
+test('Refund Eligibility Check 2', async ({ page }) => {
     await page.goto('https://eventhub.rahulshettyacademy.com/login');
     await page.getByLabel('Email').fill('thejas@gmail.com');
     await page.getByLabel('Password').fill('Thejas@2004');
