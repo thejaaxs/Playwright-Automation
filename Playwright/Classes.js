@@ -1,7 +1,7 @@
 // Classes and its objects
 //  to export the class and its functions in other files 
 
-module.exports = class PersoN {
+module.exports = class Person {
     age = 25;
     location1 = 'Madgascar';
 
@@ -24,8 +24,8 @@ module.exports = class PersoN {
 
 // Comment this, because when try to create objects in same class while exporting will lead to error
 
-// const person1 = new PersoN("Kailash", "Kamathe");
-// const person2 = new PersoN('Paigar', 'Amber');
+// const person1 = new Person("Kailash", "Kamathe");
+// const person2 = new Person('Paigar', 'Amber');
 // console.log(person1.age);
 // console.log(person1.location1); // Property
 // console.log(person1.location2);
