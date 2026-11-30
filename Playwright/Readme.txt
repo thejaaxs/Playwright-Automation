@@ -37,3 +37,4 @@ For global timeout , change in the playwright.config.js file
 Cucumber - Scenario, Given, When, Then ! ( Gherkin )
 feature, steps.ts(plugin with actual code)
 npm install @cucumber/cucumber
+to access the property of the class, then create a object of the class first

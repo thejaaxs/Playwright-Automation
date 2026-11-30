@@ -1,4 +1,8 @@
 // Object is a collection of properties !
+// Calling the class and class functions here 
+
+const Person = require('./Classes')
+
 let person = {
     firstName: "Johnish",
     lastName: "Doeish",
@@ -33,3 +37,7 @@ console.log('gender' in person)
 for (let key in person) {
     console.log(person[key]);
 }
+
+// To Print the fullname from the class Person
+const person3 = new Person("Vinyas", 'Prabhu');
+person3.fullName();
