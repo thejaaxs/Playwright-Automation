@@ -1,35 +1,19 @@
 const { test, expect } = require('@playwright/test');
 const LoginPage = require('../pageObjects/LoginPage.js');
+const DashboardPage = require('../pageObjects/DashboardPage.js')
 
-test('Client App Login', async ({ page }) => {
+test.only('Client App Login', async ({ page }) => {
 
     const loginPage = new LoginPage(page);
-    await loginPage.goto();
-
-    const cardItems = page.locator('.card-body b');
-    const products = page.locator('.card-body');
     const productName = 'ZARA COAT 3';
-
     const email = 'thejas@gmail.com';
     const password = 'Thejas@2004';
-
+    await loginPage.goto();
     await loginPage.validLogin(email, password);
 
-    await page.waitForLoadState('networkidle');
-    await page.waitForLoadState('domcontentloaded');
-
-    const items = await cardItems.allTextContents();
-    console.log(items);
-
-    const count = await products.count();
-    for (let i = 0; i < count; i++) {
-        if (await products.nth(i).locator('b').textContent() === productName) {
-            await products.nth(i).locator("text= Add To Cart").click();
-            break;
-        }
-    }
-
-    await page.locator('[routerlink*="/dashboard/cart"]').click();
+    const dashboardPage = new DashboardPage(page);
+    await dashboardPage.searchProduct(productName);
+    await dashboardPage.navigateToCart();
 
     // await page.waitForLoadState('domcontentloaded');
     // Or use the waitFor for the div or tag of that items
