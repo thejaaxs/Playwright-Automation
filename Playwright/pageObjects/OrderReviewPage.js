@@ -25,7 +25,12 @@ class OrderReviewPage {
     async submitAndGetOrderId() {
         await this.submit.click();
         await this.orderConfirmationText.waitFor();
-        return (await this.orderId.textContent()).trim();
+        const confirmationText = await this.orderId.textContent();
+        const match = confirmationText.match(/[a-f0-9]{24}/i);
+        if (!match) {
+            throw new Error(`Could not find an order ID in confirmation text: ${confirmationText}`);
+        }
+        return match[0];
     }
 }
 
