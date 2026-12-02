@@ -1,12 +1,9 @@
 class LoginPage {
-
-    // Keeping all locators inside the constuctor
-
     constructor(page) {
         this.page = page;
         this.signInBtn = page.locator('input[value="Login"]');
         this.userName = page.getByPlaceholder('email@example.com');
-        this.password = page.getByPlaceholder('enter your passsword')
+        this.password = page.getByPlaceholder('enter your passsword');
     }
 
     async goto() {
@@ -15,10 +12,10 @@ class LoginPage {
 
     async validLogin(username, password) {
         await this.userName.fill(username);
-        await this.password.type(password);
+        await this.password.fill(password);
         await this.signInBtn.click();
         await this.page.waitForLoadState('networkidle');
     }
 }
 
-module.exports = LoginPage ;
+module.exports = { LoginPage };
