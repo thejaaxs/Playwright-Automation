@@ -1,31 +1,34 @@
 const { test, expect } = require('@playwright/test');
 const { POManager } = require('../pageObjects/POManager');
 
-test('Client App Login', async ({ page }) => {
-    const poManager = new POManager(page);
-    const loginPage = poManager.getLoginPage();
-    const productName = 'ZARA COAT 3';
-    const email = 'thejas@gmail.com';
-    const password = 'Thejas@2004';
+const dataset = JSON.parse(JSON.stringify(require('../Utils/placeorderTestData.json')));
 
-    await loginPage.goto();
-    await loginPage.validLogin(email, password);
 
-    const dashboardPage = poManager.getDashboardPage();
-    await dashboardPage.searchProduct(productName);
-    await dashboardPage.navigateToCart();
+for (const data of dataset) {
+    test(`Client App Login - ${data.productName}`, async ({ page }) => {
+        const poManager = new POManager(page);
+        const loginPage = poManager.getLoginPage();
 
-    const cartPage = poManager.getCartPage();
-    await cartPage.verifyProductIsDisplayed(productName);
-    await cartPage.checkout();
+        await loginPage.goto();
+        await loginPage.validLogin(data.username, data.password);
 
-    const orderReviewPage = poManager.getOrderReviewPage();
-    await orderReviewPage.searchCountryAndSelect('ind', 'India');
-    const orderId = await orderReviewPage.submitAndGetOrderId();
-    console.log(orderId);
+        const dashboardPage = poManager.getDashboardPage();
+        await dashboardPage.searchProduct(data.productName);
+        await dashboardPage.navigateToCart();
 
-    await dashboardPage.navigateToOrders();
-    const orderHistoryPage = poManager.getOrderHistoryPage();
-    await orderHistoryPage.searchOrderAndSelect(orderId);
-    expect((await orderHistoryPage.getOrderId()).includes(orderId)).toBeTruthy();
-});
+        const cartPage = poManager.getCartPage();
+        await cartPage.verifyProductIsDisplayed(data.productName);
+        await cartPage.checkout();
+
+        const orderReviewPage = poManager.getOrderReviewPage();
+        await orderReviewPage.searchCountryAndSelect('ind', 'India');
+        const orderId = await orderReviewPage.submitAndGetOrderId();
+        console.log(orderId);
+
+        await dashboardPage.navigateToOrders();
+        const orderHistoryPage = poManager.getOrderHistoryPage();
+        await orderHistoryPage.searchOrderAndSelect(orderId);
+        expect((await orderHistoryPage.getOrderId()).includes(orderId)).toBeTruthy();
+    });
+}
+

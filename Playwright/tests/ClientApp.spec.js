@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-test('Client App Login', async ({ page }) => {
+test('Client App Login-1', async ({ page }) => {
 
     const userName = page.locator('input#userEmail');
     const password = page.locator('input#userPassword');
