@@ -1,11 +1,12 @@
 const { test, expect } = require('@playwright/test');
 const { POManager } = require('../pageObjects/POManager');
+const { customtest } = require('../Utils/test-base');
 
 const dataset = JSON.parse(JSON.stringify(require('../Utils/placeorderTestData.json')));
 
 
 for (const data of dataset) {
-    test.only(`Client App Login - ${data.productName}`, async ({ page }) => {
+    test(`Client App Login - ${data.productName}`, async ({ page }) => {
         const poManager = new POManager(page);
         const loginPage = poManager.getLoginPage();
 
@@ -31,4 +32,19 @@ for (const data of dataset) {
         expect((await orderHistoryPage.getOrderId()).includes(orderId)).toBeTruthy();
     });
 }
+customtest.only(`Client Application Login`, async ({ page, testDataForOrder }) => {
+    const poManager = new POManager(page);
+    const loginPage = poManager.getLoginPage();
+
+    await loginPage.goto();
+    await loginPage.validLogin(testDataForOrder.username, testDataForOrder.password);
+
+    const dashboardPage = poManager.getDashboardPage();
+    await dashboardPage.searchProduct(testDataForOrder.productName);
+    await dashboardPage.navigateToCart();
+
+    const cartPage = poManager.getCartPage();
+    await cartPage.verifyProductIsDisplayed(testDataForOrder.productName);
+    await cartPage.checkout();
+});
 
