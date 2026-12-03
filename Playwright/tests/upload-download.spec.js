@@ -29,7 +29,7 @@ function readExcel(workSheet, searchText) {
 }
 
 
-test.only('Upload Download Test', async ({ page }, testInfo) => {
+test('Upload Download Test', async ({ page }, testInfo) => {
     const textSearch = 'Mango';
     const updatedValue = '350';
     await page.goto('https://rahulshettyacademy.com/upload-download-test/index.html');

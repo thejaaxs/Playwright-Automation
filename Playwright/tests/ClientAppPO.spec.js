@@ -5,7 +5,7 @@ const dataset = JSON.parse(JSON.stringify(require('../Utils/placeorderTestData.j
 
 
 for (const data of dataset) {
-    test(`Client App Login - ${data.productName}`, async ({ page }) => {
+    test.only(`Client App Login - ${data.productName}`, async ({ page }) => {
         const poManager = new POManager(page);
         const loginPage = poManager.getLoginPage();
 

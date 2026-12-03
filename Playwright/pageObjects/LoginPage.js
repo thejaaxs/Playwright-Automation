@@ -14,7 +14,7 @@ class LoginPage {
         await this.userName.fill(username);
         await this.password.fill(password);
         await this.signInBtn.click();
-        await this.page.waitForLoadState('networkidle');
+        await this.page.locator('.card-body').first().waitFor();
     }
 }
 
