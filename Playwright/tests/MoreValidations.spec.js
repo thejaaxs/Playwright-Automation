@@ -17,4 +17,12 @@ test('Pop-Up Validations', async ({ page }) => {
     await page.locator('#confirmbtn').click();
     await page.locator('#mousehover').hover();
 
+    // Handling the frames 
+    // Handling Locators that are visible in the UI DOM 
+    const framesPage = page.frameLocator('#courses-iframe');
+    await framesPage.locator('li a[href*="lifetime-access"]:visible').click();
+
+    const textNumber = await framesPage.locator('.text h2').textContent();
+    console.log(textNumber.split(" ")[1]);
+
 }); 
