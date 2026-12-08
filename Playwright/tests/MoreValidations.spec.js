@@ -10,5 +10,10 @@ test('Pop-Up Validations', async ({ page }) => {
     await expect(page.locator('#displayed-text')).toBeVisible();
     await page.locator('#hide-textbox').click();
     await expect(page.locator('#displayed-text')).toBeHidden();
-    
+
+    // To handle the pop-ups !
+    page.on('dialog', dialog => dialog.accept()); // Accepts the dialog
+    // page.on('dialog',dialog=>dialog.dismiss());
+    await page.locator('#confirmbtn').click();
+
 }); 
