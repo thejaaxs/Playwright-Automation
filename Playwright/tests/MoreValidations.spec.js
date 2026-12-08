@@ -15,5 +15,6 @@ test('Pop-Up Validations', async ({ page }) => {
     page.on('dialog', dialog => dialog.accept()); // Accepts the dialog
     // page.on('dialog',dialog=>dialog.dismiss());
     await page.locator('#confirmbtn').click();
+    await page.locator('#mousehover').hover();
 
 }); 
