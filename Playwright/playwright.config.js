@@ -108,7 +108,8 @@ const config = {
     // browserName:'firefox',
     actionTimeout: 20 * 1000,
     navigationTimeout: 30 * 1000,
-    screenshot: 'on',
+    // screenshot: 'only-on-failure',
+    screnshot: 'on',
     trace: 'on',
   },
   // to view the browser 
@@ -119,4 +120,4 @@ const config = {
   }
 }
 
-module.exports = config;
+module.exports = config;  
