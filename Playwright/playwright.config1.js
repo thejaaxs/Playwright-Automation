@@ -26,10 +26,12 @@ const config = {
                 screenshot: 'on',
                 trace: "on",
                 // viewport to set the width and height of the browser !
-                viewport: { width: 720, height: 720 },
+                viewport: { width: 120, height: 120 },
                 // SSL ( if the browser is not https then )
                 ignoreHttpsErrors: true,
                 permissions: ['geolocation'],
+                video: 'retain-on-failure',
+
             }
         }
     ],
